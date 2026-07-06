@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dios en la vida</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090a0f;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 🌌 PORTADA */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(circle at top, #1b2735, #090a0f);
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.25;
+  animation: mover 60s linear infinite;
+}
+
+@keyframes mover {
+  from { transform: translate(0,0); }
+  to { transform: translate(-50%, -50%); }
+}
+
+/* ✨ TEXTO TYPING */
+.typing {
+  font-size: 40px;
+  border-right: 3px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: escribir 3s steps(20) forwards;
+}
+
+@keyframes escribir {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+.btn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  background: white;
+}
+
+/* 🎧 CONTROLES MÚSICA */
+.music-controls {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+}
+
+.music-controls button {
+  margin: 3px;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 📦 BLOQUES */
+.contenido {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px;
+}
+
+.bloque {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 60px 0;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.bloque.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🖼️ IMAGEN */
+.bloque img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 3px solid rgba(255,255,255,0.3);
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
+  transition: transform 0.5s;
+}
+
+.bloque img:hover {
+  transform: scale(1.05);
+}
+
+/* ✨ ESTRELLAS */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10px); }
+  to { transform: translateY(100vh); }
+}
+
+/* 💬 FRASE FINAL */
+.final {
+  text-align: center;
+  font-size: 30px;
+  margin: 80px 0;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px white; }
+  to { text-shadow: 0 0 20px white, 0 0 40px white; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✨ ESTRELLAS -->
+<div class="stars" id="stars"></div>
+
+<!-- 🎧 MÚSICA -->
+<audio id="musica" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- 🎛️ CONTROLES -->
+<div class="music-controls">
+<button onclick="playMusic()">▶</button>
+<button onclick="pauseMusic()">⏸</button>
+</div>
+
+<!-- 🌌 PORTADA -->
+<div class="hero">
+  <div>
+    <div class="typing">Dios en la vida ✨</div>
+    <p>Dios ha estado conmigo en todo momento</p>
+    <button class="btn" onclick="playMusic()">Entrar</button>
+  </div>
+</div>
+
+<!-- 📦 CONTENIDO -->
+<div class="contenido">
+
+<div class="bloque">
+<img src="imagenes/dios.jpeg">
+<div>
+<h2>Dios</h2>
+<p>Desde mi punto de vista, Dios es amor. En los momentos más difíciles, cuando el corazón está herido y sentimos que ya no podemos más, Él siempre está ahí para darnos consuelo, paz y fuerzas para seguir adelante. Tal vez las respuestas no lleguen cuando las esperamos, pero su presencia nunca nos abandona. Para mí, tener fe es saber que, pase lo que pase, Dios camina a mi lado y su amor siempre me sostiene.</p>
+</div>
+</div>
+
+<div class="bloque">
+<img src="imagenes/vida.jpeg">
+<div>
+<h2>Dios en mi vida</h2>
+<p>Dios me ha ayudado todas las veces que he pasado por una situación difícil, cuando me siento solo, triste, con un vacío, con culpa, con frustración, con miedo o incluso cuando tengo el corazón roto, el es el único que me escucha, y me ayuda. Dios me ha acompañado toda la vida y estoy muy agradecido de saber que gracias a él, soy la persona que soy hoy en día, una persona que aunque no sea perfecta, Dios me ayuda a seguir mejorando y avanzando. Para mí, su amor es el único amor que nunca falla</p>
+</div>
+</div>
+
+<div class="bloque">
+  <img src="imagenes/versiculos.jpeg">
+  <div>
+    <h2>Versículos Hermosos ✨</h2>
+    <p>“El Señor es mi pastor; nada me faltará.” - Salmo 23:1</p>
+    <p>“Todo lo puedo en Cristo que me fortalece.” - Filipenses 4:13</p>
+    <p>“Dios es amor.” - 1 Juan 4:8</p>
+  </div>
+</div>
+<div class="bloque">
+<img src="imagenes/conclusion.jpeg">
+<div>
+<h2>Pero lo que quiero decir...</h2>
+<p>Pero lo que quiero decir con todo esto es que se acerquen a él, Dios te esta hablando y quiere que lo sigas, quiere que vivas una vida eterna de paz y tranquilidad. Pero para hacer eso tienes que dejar todo lo de este mundo, las adicciones, pecados, comportamientos negativos, soberbia, lujuria, gula, pereza, ira, envidia y avaricia, Dios quiere que dejes todo eso para seguirlo, y puede ser que no podamos por qué eso es verdad, nosotros no podemos solos, no podemos dejar esta vida de pecado sin Dios, por eso tenemos que Seguir a Dios y su palabra, si un día te sientes mal o un día estás confundido o confundía o un día estás con el corazón hecho pedazos o hasta un día que no sientas nada, Pídele ayuda a Dios y el te ayudará, y ya para terminar quiero decir… Sigue a Dios, aún estás a tiempo de seguir su palabra dejes seguirlo a él, Dios te ama y siempre te amara.</p>
+</div>
+</div>
+
+</div>
+
+<!-- 💬 FINAL -->
+<div class="final">
+Dios te ama ✨ Hecho por Nata :b
+</div>
+
+<script>
+const audio = document.getElementById("musica");
+
+function playMusic() {
+  audio.play();
+}
+
+function pauseMusic() {
+  audio.pause();
+}
+
+/* ✨ SCROLL ANIMATION */
+const bloques = document.querySelectorAll(".bloque");
+
+window.addEventListener("scroll", () => {
+  bloques.forEach(b => {
+    if (b.getBoundingClientRect().top < window.innerHeight - 100) {
+      b.classList.add("show");
+    }
+  });
+});
+
+/* ✨ ESTRELLAS */
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 60; i++) {
+  let s = document.createElement("div");
+  s.classList.add("star");
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = (Math.random() * 5 + 3) + "s";
+  stars.appendChild(s);
+}
+</script>
+
+</body>
+</html>
